@@ -30,9 +30,13 @@ class MyApp extends StatelessWidget {
           secondary: const Color(0xFFE59850),
           tertiary: const Color(0xFF6B4226),
           surface: Colors.white,
-          onPrimary: const Color(0xFF6B4226), // Deep brown text for better contrast on yellow
+          onPrimary: const Color(
+            0xFF6B4226,
+          ), // Deep brown text for better contrast on yellow
         ),
-        scaffoldBackgroundColor: const Color(0xFFFFFDF5), // Warm creamy background
+        scaffoldBackgroundColor: const Color(
+          0xFFFFFDF5,
+        ), // Warm creamy background
         appBarTheme: const AppBarTheme(
           backgroundColor: Color(0xFFFFFDF5),
           foregroundColor: Color(0xFF6B4226),
@@ -81,7 +85,10 @@ class _HomePageState extends State<HomePage> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Beranda"),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: "Komunitas"),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle), label: "Tambah Kata"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add_circle),
+            label: "Tambah Kata",
+          ),
         ],
       ),
     );
@@ -101,7 +108,11 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const SizedBox(height: 40),
-            const Icon(Icons.face_retouching_natural, size: 100, color: Color(0xFF6B4226)),
+            const Icon(
+              Icons.face_retouching_natural,
+              size: 100,
+              color: Color(0xFF6B4226),
+            ),
             const SizedBox(height: 20),
             const Text(
               "ACHI",
@@ -149,15 +160,15 @@ class _HomePageState extends State<HomePage> {
                     } else {
                       print("DEBUG: Attempting to show overlay...");
                       await FlutterOverlayWindow.showOverlay(
-                        enableDrag: false,
+                        enableDrag: true, // Bisa digeser-geser
                         overlayTitle: "ACHI Translator",
                         overlayContent: "ACHI is active",
                         flag: OverlayFlag.defaultFlag,
                         visibility: NotificationVisibility.visibilityPublic,
                         positionGravity: PositionGravity.auto,
                         alignment: OverlayAlignment.centerRight,
-                        height: WindowSize.matchParent,
-                        width: WindowSize.matchParent,
+                        height: 70,
+                        width: 70,
                       );
                       print("DEBUG: showOverlay command sent successfully");
                     }
@@ -173,7 +184,8 @@ class _HomePageState extends State<HomePage> {
                 builder: (context, snapshot) {
                   final isActive = snapshot.data ?? false;
                   return Text(
-                    (isActive ? "Istirahatkan ACHI" : "Panggil ACHI").toUpperCase(),
+                    (isActive ? "Istirahatkan ACHI" : "Panggil ACHI")
+                        .toUpperCase(),
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   );
                 },
@@ -214,21 +226,41 @@ class _HomePageState extends State<HomePage> {
         children: [
           const Text(
             "Tentang Komunitas Kita",
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF6B4226)),
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF6B4226),
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
             "ACHI (Active Communication Hub) adalah inisiatif komunitas untuk menghilangkan kesenjangan pemahaman (gap awareness) antara generasi. Kami percaya komunikasi yang baik adalah kunci keharmonisan.",
-            style: TextStyle(fontSize: 15, color: Color(0xFF828282), height: 1.5),
+            style: TextStyle(
+              fontSize: 15,
+              color: Color(0xFF828282),
+              height: 1.5,
+            ),
           ),
           const SizedBox(height: 30),
-          _buildInfoTile(Icons.diversity_3, "Gabung Bersama Kami", "Jadilah bagian dari relawan edukasi bahasa generasi di achedutainment.com"),
-          _buildInfoTile(Icons.auto_awesome, "Misi Edukasi", "Memberikan penjelasan bahasa gaul yang jelas dan mudah dimengerti orang tua."),
+          _buildInfoTile(
+            Icons.diversity_3,
+            "Gabung Bersama Kami",
+            "Jadilah bagian dari relawan edukasi bahasa generasi di achedutainment.com",
+          ),
+          _buildInfoTile(
+            Icons.auto_awesome,
+            "Misi Edukasi",
+            "Memberikan penjelasan bahasa gaul yang jelas dan mudah dimengerti orang tua.",
+          ),
           const SizedBox(height: 30),
           const Center(
             child: Text(
               "ACHEDUTAINMENT.COM",
-              style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFE59850), letterSpacing: 2),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFE59850),
+                letterSpacing: 2,
+              ),
             ),
           ),
         ],
@@ -241,14 +273,29 @@ class _HomePageState extends State<HomePage> {
       padding: const EdgeInsets.only(bottom: 20),
       child: Row(
         children: [
-          CircleAvatar(backgroundColor: const Color(0xFFFFCE45), child: Icon(icon, color: const Color(0xFF6B4226))),
+          CircleAvatar(
+            backgroundColor: const Color(0xFFFFCE45),
+            child: Icon(icon, color: const Color(0xFF6B4226)),
+          ),
           const SizedBox(width: 15),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                Text(sub, style: const TextStyle(fontSize: 13, color: Color(0xFF828282))),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(
+                  sub,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Color(0xFF828282),
+                  ),
+                ),
               ],
             ),
           ),
@@ -257,7 +304,12 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildActionCard(String title, String desc, String btn, VoidCallback onTap) {
+  Widget _buildActionCard(
+    String title,
+    String desc,
+    String btn,
+    VoidCallback onTap,
+  ) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(20),
@@ -268,11 +320,27 @@ class _HomePageState extends State<HomePage> {
       ),
       child: Column(
         children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
           const SizedBox(height: 5),
-          Text(desc, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: Color(0xFF828282))),
+          Text(
+            desc,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, color: Color(0xFF828282)),
+          ),
           const SizedBox(height: 15),
-          TextButton(onPressed: onTap, child: Text(btn, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFE59850)))),
+          TextButton(
+            onPressed: onTap,
+            child: Text(
+              btn,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFE59850),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -315,8 +383,8 @@ class _BobaOverlayState extends State<BobaOverlay> {
         );
       },
       home: const Scaffold(
-        backgroundColor: Color(0x66FF0000), // Semi-transparent red
-        body: Center(child: BobaOverlayContent()),
+        backgroundColor: Colors.transparent,
+        body: SafeArea(child: BobaOverlayContent()),
       ),
     );
   }
@@ -329,130 +397,195 @@ class BobaOverlayContent extends StatefulWidget {
   State<BobaOverlayContent> createState() => _BobaOverlayContentState();
 }
 
-class _BobaOverlayContentState extends State<BobaOverlayContent> {
-  @override
-  void initState() {
-    super.initState();
-    print("DEBUG: BobaOverlayContent initState called - Boba is alive!");
-  }
-
+class _BobaOverlayContentState extends State<BobaOverlayContent> with WidgetsBindingObserver {
   bool isExpanded = false;
   final TextEditingController _controller = TextEditingController();
   String _result = "";
-  BobaMode _currentMode = BobaMode.genZ; // Mode default
+  BobaMode _currentMode = BobaMode.genZ;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    print("DEBUG: BobaOverlayContent initState called - Boba is alive!");
+    // Reset state ke collapsed setiap kali overlay dibuka
+    _resetToInitialState();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Reset ke state awal ketika overlay kembali aktif
+      _resetToInitialState();
+    }
+  }
+
+  void _resetToInitialState() {
+    if (mounted) {
+      setState(() {
+        isExpanded = false;
+        _result = "";
+        _controller.clear();
+      });
+      print("DEBUG: State reset to initial (collapsed)");
+    }
+  }
 
   void _toggleExpand() async {
-    setState(() {
-      isExpanded = !isExpanded;
-    });
+    print("DEBUG: Toggle expand called. Current isExpanded: $isExpanded");
 
-    print("DEBUG: Toggling expand. IsExpanded: $isExpanded");
-    if (isExpanded) {
-      await FlutterOverlayWindow.resizeOverlay(300, 450, true);
+    if (!isExpanded) {
+      // Expand: boba → form
+      print("DEBUG: Expanding to 300x450...");
+      await FlutterOverlayWindow.resizeOverlay(300, 450, false);
       await FlutterOverlayWindow.updateFlag(OverlayFlag.focusPointer);
+
+      // Delay sebentar untuk memastikan resize selesai
+      await Future.delayed(const Duration(milliseconds: 100));
+
+      if (mounted) {
+        setState(() {
+          isExpanded = true;
+        });
+      }
+      print("DEBUG: Expanded successfully");
     } else {
+      // Collapse: form → boba
+      print("DEBUG: Collapsing to 70x70...");
+
+      if (mounted) {
+        setState(() {
+          isExpanded = false;
+        });
+      }
+
       await FlutterOverlayWindow.updateFlag(OverlayFlag.defaultFlag);
-      await FlutterOverlayWindow.resizeOverlay(WindowSize.matchParent, WindowSize.matchParent, false);
+      await FlutterOverlayWindow.resizeOverlay(70, 70, true);
+
+      // Delay dan force rebuild untuk memastikan ukuran konsisten
+      await Future.delayed(const Duration(milliseconds: 150));
+
+      if (mounted) {
+        setState(() {
+          // Force rebuild dengan state yang sama
+        });
+      }
+      print("DEBUG: Collapsed successfully to 70x70");
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      type: MaterialType.transparency, // Gunakan transparansi penuh
-      child: Center(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-          width: isExpanded ? 300 : 120,
-          height: isExpanded ? 450 : 120,
-          decoration: BoxDecoration(
-            gradient: isExpanded
-                ? null
-                : const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Colors.yellow, Colors.orange], // Bright contrast
-                  ),
-            color: isExpanded ? Colors.white : Colors.green, // Solid color fallback
-            borderRadius: BorderRadius.circular(isExpanded ? 30 : 30),
-            boxShadow: [
-              BoxShadow(
-                color: (isExpanded ? Colors.black26 : const Color(0xFF6B4226).withOpacity(0.4)),
-                blurRadius: isExpanded ? 30 : 15,
-                spreadRadius: isExpanded ? 5 : 2,
-                offset: isExpanded ? const Offset(0, 10) : Offset.zero,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Safety check: jika window kecil tapi state expanded, reset ke collapsed
+        if (isExpanded && (constraints.maxWidth < 200 || constraints.maxHeight < 300)) {
+          print("DEBUG: Window too small for expanded mode. Auto-resetting to collapsed.");
+          // Reset state tanpa animation
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              _resetToInitialState();
+            }
+          });
+          // Return collapsed view untuk sementara
+          return _buildCollapsedBoba();
+        }
+
+        if (isExpanded) {
+          return _buildExpandedUI();
+        }
+        return _buildCollapsedBoba();
+      },
+    );
+  }
+
+  /// Mode boba kecil - mengisi SELURUH overlay window 70x70
+  Widget _buildCollapsedBoba() {
+    return GestureDetector(
+      onTap: () {
+        print("DEBUG: Boba tapped!");
+        _toggleExpand();
+      },
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(-0.3, -0.4),
+            radius: 0.9,
+            colors: [
+              Color(0xFFFFD54F),
+              Color(0xFFFFB74D),
+              Color(0xFFE59850),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Icon(
+                Icons.chat_bubble_rounded,
+                color: Colors.white,
+                size: 35,
+              ),
+              SizedBox(height: 3),
+              Text(
+                "ACHI",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 0.5,
+                ),
               ),
             ],
-            border: Border.all(
-              color: isExpanded ? const Color(0xFFFFCE45) : const Color(0xFF828282).withOpacity(0.5),
-              width: 1.5,
-            ),
           ),
-          child: isExpanded ? _buildTranslatorUI() : _buildBobaBall(),
         ),
       ),
     );
   }
 
-  Widget _buildBobaBall() {
-    return GestureDetector(
-      onTap: _toggleExpand,
-      child: Stack(
-        alignment: Alignment.center, // Pastikan semua di tengah stack
-        children: [
-          // Efek kilauan cahaya (Glass Effect)
-          Positioned(
-            top: 8,
-            left: 14,
-            child: Container(
-              width: 25,
-              height: 12,
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.3),
-                borderRadius: const BorderRadius.all(Radius.elliptical(25, 12)),
-              ),
-            ),
+  /// Mode translator - panel penuh
+  Widget _buildExpandedUI() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 20,
+            spreadRadius: 3,
+            offset: const Offset(0, 5),
           ),
-          // Isi Boba
-          Column(
-            mainAxisSize: MainAxisSize.min, // SANGAT PENTING: agar tidak overflow
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.g_translate, color: Colors.white, size: 24), // Perkecil sedikit
-              const SizedBox(height: 2),
-              Text(
-                "ACHI",
-                style: TextStyle(
-                  color: const Color(0xFF828282).withOpacity(0.9), // Beanie gray
-                  fontSize: 8,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.0,
-                ),
-              ),
-            ],
+          BoxShadow(
+            color: const Color(0xFFFFCE45).withOpacity(0.2),
+            blurRadius: 10,
+            spreadRadius: 1,
           ),
-          // Tambahkan telinga kecil atau detail lucu
-          if (!isExpanded)
-            Positioned(
-              top: -5,
-              child: Row(
-                children: [
-                  _buildEar(true),
-                  const SizedBox(width: 30),
-                  _buildEar(false),
-                ],
-              ),
-            ),
         ],
+        border: Border.all(color: const Color(0xFFFFCE45), width: 2),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(19),
+        child: _buildTranslatorUI(),
       ),
     );
   }
 
   Widget _buildEar(bool left) {
     return Container(
-      width: 15,
-      height: 15,
+      width: 10,
+      height: 10,
       decoration: BoxDecoration(
         color: const Color(0xFF6B4226),
         borderRadius: BorderRadius.only(
@@ -493,12 +626,20 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
               ),
               GestureDetector(
                 onTap: _toggleExpand,
-                child: const Icon(Icons.close, color: Color(0xFF6B4226), size: 22),
+                child: const Icon(
+                  Icons.close,
+                  color: Color(0xFF6B4226),
+                  size: 22,
+                ),
               ),
               const SizedBox(width: 5),
               GestureDetector(
                 onTap: () => launchUrl(Uri.parse("https://achedutainment.com")),
-                child: const Icon(Icons.language, color: Color(0xFF6B4226), size: 18),
+                child: const Icon(
+                  Icons.language,
+                  color: Color(0xFF6B4226),
+                  size: 18,
+                ),
               ),
             ],
           ),
@@ -530,8 +671,17 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
                             setState(() => _currentMode = BobaMode.genZ);
                         },
                         selectedColor: const Color(0xFFFFCE45),
+                        backgroundColor: Colors.grey[200],
+                        elevation: _currentMode == BobaMode.genZ ? 4 : 1,
+                        shadowColor: const Color(0xFFFFCE45).withOpacity(0.5),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         labelStyle: TextStyle(
-                          color: _currentMode == BobaMode.genZ ? const Color(0xFF6B4226) : Colors.black54,
+                          color: _currentMode == BobaMode.genZ
+                              ? const Color(0xFF6B4226)
+                              : Colors.black54,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -549,8 +699,17 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
                             setState(() => _currentMode = BobaMode.millennial);
                         },
                         selectedColor: const Color(0xFFFFCE45),
+                        backgroundColor: Colors.grey[200],
+                        elevation: _currentMode == BobaMode.millennial ? 4 : 1,
+                        shadowColor: const Color(0xFFFFCE45).withOpacity(0.5),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         labelStyle: TextStyle(
-                          color: _currentMode == BobaMode.millennial ? const Color(0xFF6B4226) : Colors.black54,
+                          color: _currentMode == BobaMode.millennial
+                              ? const Color(0xFF6B4226)
+                              : Colors.black54,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -563,40 +722,114 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 5),
-                TextField(
-                  controller: _controller,
-                  maxLines: 2,
-                  decoration: InputDecoration(
-                    hintText: "Ketik sesuatu...",
-                    hintStyle: const TextStyle(fontSize: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    contentPadding: const EdgeInsets.all(10),
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.2),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                  style: const TextStyle(fontSize: 13),
+                  child: TextField(
+                    controller: _controller,
+                    maxLines: 2,
+                    decoration: InputDecoration(
+                      hintText: "Ketik atau paste teks di sini...",
+                      hintStyle: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey[400],
+                      ),
+                      filled: true,
+                      fillColor: Colors.grey[50],
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.grey[300]!,
+                          width: 1.5,
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.grey[300]!,
+                          width: 1.5,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFFFFCE45),
+                          width: 2,
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.all(12),
+                    ),
+                    style: const TextStyle(fontSize: 13),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            if (_controller.text.isEmpty) {
+                        onPressed: () async {
+                          String text = _controller.text.trim();
+
+                          if (text.isEmpty) {
+                            setState(() {
                               _result = "Teks kosong!";
-                            } else {
-                              _result = translateText(_controller.text, _currentMode);
+                            });
+                            return;
+                          }
+
+                          // Cek apakah ada kata yang tidak dikenal di kamus
+                          bool hasUnknown = hasUnknownWords(text, _currentMode);
+
+                          // Jika ada kata yang tidak dikenal, gunakan AI untuk translate
+                          if (hasUnknown) {
+                            setState(() {
+                              _result = "💭 ACHI sedang berpikir...";
+                            });
+
+                            String aiResult = await translateWithAI(
+                              text,
+                              _currentMode,
+                            );
+
+                            if (mounted) {
+                              setState(() {
+                                _result = aiResult;
+                              });
                             }
-                          });
+                          } else {
+                            // Jika semua kata ada di kamus, gunakan kamus biasa
+                            String dictionaryResult = translateText(
+                              text,
+                              _currentMode,
+                            );
+                            setState(() {
+                              _result = dictionaryResult;
+                            });
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFFCE45),
                           foregroundColor: const Color(0xFF6B4226),
                           elevation: 5,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
+                          ),
                         ),
-                        child: const Text("TERJEMAHKAN ✨", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                        child: const Text(
+                          "TERJEMAHKAN ✨",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 11,
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -607,17 +840,21 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
 
                           if (text.isEmpty) {
                             setState(() {
-                              _result = "Kotak input masih kosong! 😮\n\nSilakan tempel (paste) teks dari WhatsApp ke kotak di atas dulu.";
+                              _result =
+                                  "Kotak input masih kosong! 😮\n\nSilakan tempel (paste) teks dari WhatsApp ke kotak di atas dulu.";
                             });
                             return;
                           }
 
                           setState(() {
-                            _result = "Menghubungi Ollama Cloud... 🧠✨";
+                            _result = "💭 ACHI sedang menyimpulkan...";
                           });
 
                           // Panggil AI dari Ollama Cloud
-                          String aiResult = await getAISummary(text, _currentMode);
+                          String aiResult = await getAISummary(
+                            text,
+                            _currentMode,
+                          );
 
                           if (mounted) {
                             setState(() {
@@ -629,9 +866,17 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
                           backgroundColor: const Color(0xFF6B4226),
                           foregroundColor: Colors.white,
                           elevation: 5,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
+                          ),
                         ),
-                        child: const Text("SIMPULKAN AI 🧠", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                        child: const Text(
+                          "SIMPULKAN AI 🧠",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 11,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -644,16 +889,34 @@ class _BobaOverlayContentState extends State<BobaOverlayContent> {
                 const SizedBox(height: 5),
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.grey[100],
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.grey[300]!),
+                      color: const Color(0xFFFFFDF5),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFFFFCE45).withOpacity(0.3),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.15),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: SingleChildScrollView(
                       child: Text(
-                        _result,
-                        style: const TextStyle(fontSize: 13),
+                        _result.isEmpty
+                            ? "Hasil terjemahan akan muncul di sini..."
+                            : _result,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: _result.isEmpty
+                              ? Colors.grey[400]
+                              : const Color(0xFF6B4226),
+                          height: 1.4,
+                        ),
                       ),
                     ),
                   ),
